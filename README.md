@@ -4,9 +4,9 @@
 
 Stop leaked LLM API keys, unpinned `npx -y` MCP supply-chain risks, unbounded `while True` agent loops, and bloated always-on `AGENTS.md` prompt files — **100% locally in under 1 second**, with zero `pip install` bloat and zero telemetry.
 
-[![Get Pro Pack ($49)](https://img.shields.io/badge/AgentGuard_Pro-$49_One--Time-7c3aed?style=for-the-badge)](https://buy.polar.sh/polar_cl_iSkInlCoVMqHvUPRvEDIcpiA2S0qmXN4VHlwq48fylc)
-[![Get Starter ($19)](https://img.shields.io/badge/Starter-$19_One--Time-0ea5e9?style=for-the-badge)](https://buy.polar.sh/polar_cl_CyRMkBQmRnlb0eEnM5hNCDxdZvnEqESNMTzlU4RD3Sx)
-[![Get Team ($99)](https://img.shields.io/badge/Team_Pack-$99_One--Time-10b981?style=for-the-badge)](https://buy.polar.sh/polar_cl_EY69qnEHpYEE4lXqZFHih959I2KSFp6I9LbDT1AzXeu)
+[![Get Pro Pack ($49)](https://img.shields.io/badge/AgentGuard_Pro-$49_One--Time-7c3aed?style=for-the-badge)](https://www.creem.io/product/prod_6MfZhNyumdZFCLoiIuEeQO)
+[![Get Starter ($19)](https://img.shields.io/badge/Starter-$19_One--Time-0ea5e9?style=for-the-badge)](https://www.creem.io/product/prod_7DfRPSmdvr5kido48zfqdB)
+[![Get Team ($99)](https://img.shields.io/badge/Team_Pack-$99_One--Time-10b981?style=for-the-badge)](https://www.creem.io/product/prod_IfBFl2DN89u61iWZFZjmd)
 
 ---
 
@@ -73,7 +73,7 @@ python agentguard.py init-guardrail . --monthly-cap 200
 
 ## Free Open Core vs. Commercial Packs (One-Time Payment · No Subscriptions)
 
-The core `agentguard.py` CLI in this public repository is open-source under the **MIT License** for personal and evaluation use. Upgrade to a **Commercial Pack** on Polar.sh to unlock production CI/CD gates, Git pre-commit blockers, extended AI/RCE secret rules, multi-repo executive dashboards, and commercial/client licensing:
+The core `agentguard.py` CLI in this public repository is open-source under the **MIT License** for personal and evaluation use. Upgrade to a **Commercial Pack** on Creem.io to unlock production CI/CD gates, Git pre-commit blockers, extended AI/RCE secret rules, multi-repo executive dashboards, and commercial/client licensing:
 
 | Feature | Free Open Core (MIT) | Starter (**$19**) | Pro (**$49 · Popular**) | Team (**$99**) |
 | :--- | :---: | :---: | :---: | :---: |
@@ -87,7 +87,7 @@ The core `agentguard.py` CLI in this public repository is open-source under the 
 | **Team Pack**: Multi-Repo Batch Auditor (`batch_audit.py` -> Executive HTML + CSV) | — | — | — | ✅ |
 | **Team Pack**: Organization AI & MCP Governance Policy (`org_security_policy.md`) | — | — | — | ✅ |
 | 12 Months of Rule-Pack Updates & Priority Support | — | — | ✅ | ✅ |
-| **Instant Download (Polar.sh)** | `git clone` | **[Buy Starter — $19](https://buy.polar.sh/polar_cl_CyRMkBQmRnlb0eEnM5hNCDxdZvnEqESNMTzlU4RD3Sx)** | **[Buy Pro — $49](https://buy.polar.sh/polar_cl_iSkInlCoVMqHvUPRvEDIcpiA2S0qmXN4VHlwq48fylc)** | **[Buy Team — $99](https://buy.polar.sh/polar_cl_EY69qnEHpYEE4lXqZFHih959I2KSFp6I9LbDT1AzXeu)** |
+| **Instant Download (Creem.io)** | `git clone` | **[Buy Starter — $19](https://www.creem.io/product/prod_7DfRPSmdvr5kido48zfqdB)** | **[Buy Pro — $49](https://www.creem.io/product/prod_6MfZhNyumdZFCLoiIuEeQO)** | **[Buy Team — $99](https://www.creem.io/product/prod_IfBFl2DN89u61iWZFZjmd)** |
 
 ---
 
@@ -104,5 +104,5 @@ The core `agentguard.py` CLI in this public repository is open-source under the 
 ## Privacy & Support
 
 - **100% Local & Offline**: AgentGuard never transmits code, secrets, or telemetry over the network.
-- **Merchant of Record**: Payments, global VAT/sales tax invoices, and instant ZIP downloads are securely handled by **Polar.sh**.
+- **Merchant of Record**: Payments, global VAT/sales tax invoices, and instant ZIP downloads are securely handled by **Creem.io**.
 - **Support & Licensing Inquiries**: [haruka7533@gmail.com](mailto:haruka7533@gmail.com)

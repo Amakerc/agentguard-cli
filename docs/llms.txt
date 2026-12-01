@@ -1,0 +1,19 @@
+# AgentGuard CLI
+
+> Zero-dependency Python 3.10+ CLI that audits repositories for leaked AI/Cloud API keys, insecure MCP (Model Context Protocol) configurations, runaway LLM agent loops, and always-on prompt token bloat — 100% locally in under 1 second.
+
+## Product Overview
+- Website: https://amakerc.github.io/agentguard-cli/
+- Open Core CLI: `agentguard.py` (Python 3.10+ standard library only, zero telemetry, zero external dependencies)
+- Support & Commercial Licensing: haruka7533@gmail.com
+
+## Core CLI Commands
+- `python agentguard.py audit <path> [--format terminal|markdown|json|html --out <file> --rules pro_pack/custom_rules.json --fail-on high]`: Audits repositories across secret leaks (`SEC-001..006`), MCP supply-chain security (`MCP-001..004`), runaway LLM loops (`COST-001..003`), prompt bloat (`PROMPT-001`), and Pro AI RCE / extended secret rules (`PRO-SEC-101..106`, `PRO-AI-201..202`).
+- `python agentguard.py budget-check --model claude-sonnet-4 --input-tokens 8000 --output-tokens 1500 --calls-per-day 80 --monthly-cap 200`: Forecasts monthly LLM spend and calculates 70/30 hybrid model routing savings.
+- `python agentguard.py pack <path> --max-tokens 32000 --out context-pack.md`: Bundles repository context under a strict token budget while automatically excluding any files containing detected secrets.
+- `python agentguard.py init-guardrail <path> --monthly-cap 200`: Generates a `.agentguard.json` repository guardrail policy.
+
+## Commercial Packs & Instant Checkout (Creem.io · One-Time Payment)
+- [AgentGuard Starter ($19 One-Time)](https://www.creem.io/product/prod_7DfRPSmdvr5kido48zfqdB): Complete `agentguard.py` CLI source, all 4 report formats (Terminal/Markdown/JSON/HTML), commercial license for 1 developer seat (`AgentGuard-Starter-v1.0.zip`).
+- [AgentGuard Pro ($49 One-Time · Most Popular)](https://www.creem.io/product/prod_6MfZhNyumdZFCLoiIuEeQO): Everything in Starter + unlimited commercial & client repositories + `pro_pack/` (`.github/workflows/agentguard-ci.yml` PR blocking gate, `pre_commit_agentguard.py` Git pre-commit blocker, `custom_rules.json` extended AI/Cloud/RCE rules, 3 production `AGENTS.md` templates, white-label HTML reports, 12 months rule updates).
+- [AgentGuard Team ($99 One-Time)](https://www.creem.io/product/prod_IfBFl2DN89u61iWZFZjmd): Everything in Pro + up to 10 developer seats + `team_pack/` (`batch_audit.py` multi-repo executive HTML/CSV/JSON auditor + `org_security_policy.md` team AI & MCP governance baseline).
