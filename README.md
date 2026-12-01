@@ -101,8 +101,10 @@ The core `agentguard.py` CLI in this public repository is open-source under the 
 
 ---
 
-## Privacy & Support
+## Privacy, Legal & Support
 
+- **Product Website**: [https://nokodo.dpdns.org/](https://nokodo.dpdns.org/)
 - **100% Local & Offline**: AgentGuard never transmits code, secrets, or telemetry over the network.
 - **Merchant of Record**: Payments, global VAT/sales tax invoices, and instant ZIP downloads are securely handled by **Creem.io**.
+- **Legal Policies**: [Terms of Service](https://nokodo.dpdns.org/terms.html) · [Privacy Policy](https://nokodo.dpdns.org/privacy.html) · [14-Day Refund Policy](https://nokodo.dpdns.org/refund.html)
 - **Support & Licensing Inquiries**: [haruka7533@gmail.com](mailto:haruka7533@gmail.com)

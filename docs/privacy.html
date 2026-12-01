@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — AgentGuard CLI</title>
+  <meta name="description" content="Privacy Policy for AgentGuard CLI and nokodo.dpdns.org. 100% local execution, zero telemetry, zero tracking cookies." />
+  <link rel="canonical" href="https://nokodo.dpdns.org/privacy.html" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --border: #243352;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --cyan: #22d3ee;
+      --violet: #a855f7;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(800px 400px at 15% -5%, rgba(34, 211, 238, 0.10), transparent 60%),
+        radial-gradient(800px 400px at 85% 0%, rgba(168, 85, 247, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(36, 51, 82, 0.7);
+    }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); }
+    .logo:hover { text-decoration: none; }
+    .logo-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      display: grid; place-items: center; color: #050a14; font-family: var(--mono); font-weight: 900; font-size: 14px;
+    }
+    .back-link { font-size: 14px; color: var(--muted); }
+    .back-link:hover { color: var(--cyan); }
+    main { padding: 48px 0 64px; }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+    }
+    h1 { font-size: 32px; font-weight: 850; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .meta { color: var(--subtle); font-size: 13.5px; margin-bottom: 28px; }
+    h2 { font-size: 19px; font-weight: 750; margin: 28px 0 10px; color: var(--text); }
+    p, li { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+    ul { padding-left: 22px; margin-bottom: 14px; }
+    code { font-family: var(--mono); font-size: 13px; color: var(--cyan); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--subtle);
+      font-size: 13.5px;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--subtle); }
+    .footer-links a:hover { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="logo" href="./">
+        <span class="logo-mark">AG</span>
+        <span>AgentGuard CLI</span>
+      </a>
+      <a class="back-link" href="./">← Back to Home</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <article class="doc-card">
+        <h1>Privacy Policy</h1>
+        <div class="meta">Effective Date: December 1, 2026 · AgentGuard Studio (nokodo.dpdns.org)</div>
+
+        <p>Privacy and local-first security are foundational to <strong>AgentGuard CLI</strong>. This policy explains what minimal information is handled when you visit our website or purchase a software license.</p>
+
+        <h2>1. AgentGuard CLI Software — 100% Local, Zero Telemetry</h2>
+        <ul>
+          <li><code>agentguard.py</code> and all scripts inside <code>pro_pack/</code> and <code>team_pack/</code> execute strictly on your local workstation or private CI/CD runner.</li>
+          <li>The software makes <strong>zero outbound network calls</strong> and collects <strong>zero telemetry, usage analytics, source code, file paths, or secret findings</strong>.</li>
+          <li>Detected secrets are automatically redacted in terminal and report outputs so your own logs remain safe.</li>
+        </ul>
+
+        <h2>2. Website Cookies &amp; Tracking</h2>
+        <p>This static website (<code>https://nokodo.dpdns.org/</code>) is hosted on GitHub Pages and sets <strong>zero advertising cookies, zero third-party tracking scripts, and zero analytics pixels</strong>. Standard web server access logs (such as IP address and request timestamp) may be processed by GitHub Pages infrastructure in accordance with GitHub's privacy practices.</p>
+
+        <h2>3. Order &amp; Payment Data (Processed by Creem.io)</h2>
+        <p>When you purchase a commercial license, checkout, payment card/wallet details, tax billing information, and receipt delivery are handled directly by our Merchant of Record, <strong>Creem.io</strong>. AgentGuard Studio never receives or stores your credit card number or banking credentials. We receive only basic order confirmation metadata (such as your name, purchase email, product tier, and order ID) solely to provide customer support, rule-pack updates, and refund assistance.</p>
+
+        <h2>4. Email Support</h2>
+        <p>If you email <a href="mailto:haruka7533@gmail.com">haruka7533@gmail.com</a> for technical support, invoice questions, or refunds, we use your email address and message content exclusively to respond to your request. We never sell, rent, or share customer emails with third-party marketers.</p>
+
+        <h2>5. Data Retention &amp; Deletion Requests</h2>
+        <p>You may request access to or deletion of any support correspondence held by AgentGuard Studio at any time by emailing <a href="mailto:haruka7533@gmail.com">haruka7533@gmail.com</a>. We respond to all privacy inquiries within 48 hours.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>AgentGuard Studio</strong> · © 2026</div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="mailto:haruka7533@gmail.com">haruka7533@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
