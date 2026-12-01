@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentGuard CLI — MCP Security & AI Agent Cost Guardrail Toolkit</title>
+  <meta name="description" content="Zero-dependency Python 3.10+ CLI that audits MCP configs, leaked AI API keys, runaway LLM loops, and prompt token bloat in under 1 second." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: #243352;
+      --border-hi: #3b5280;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --violet: #a855f7;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 480px at 15% -5%, rgba(34, 211, 238, 0.12), transparent 60%),
+        radial-gradient(900px 480px at 85% 0%, rgba(168, 85, 247, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(36, 51, 82, 0.7);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      display: grid;
+      place-items: center;
+      color: #050a14;
+      font-weight: 900;
+      font-family: var(--mono);
+      font-size: 15px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    @media (max-width: 700px) {
+      .nav-links .hide-sm { display: none; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid var(--border-hi);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--cyan);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      border-color: rgba(168, 85, 247, 0.6);
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(124, 58, 237, 0.35);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 34px rgba(124, 58, 237, 0.5);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #03150e;
+    }
+
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.12;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+      margin: 0 auto 18px;
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, var(--cyan), #60a5fa, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 17.5px;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--subtle);
+      margin-bottom: 42px;
+    }
+
+    /* Terminal Demo */
+    .terminal {
+      text-align: left;
+      max-width: 900px;
+      margin: 0 auto;
+      background: #050811;
+      border: 1px solid var(--border-hi);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    .term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #0d1424;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .term-dots { display: flex; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+
+    .term-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .term-tab {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .term-tab.active {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: rgba(34, 211, 238, 0.4);
+      color: var(--cyan);
+    }
+
+    .term-body {
+      padding: 18px 20px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+      color: #cbd5e1;
+      white-space: pre;
+    }
+
+    .c-cyan { color: var(--cyan); }
+    .c-rose { color: #fb7185; font-weight: 700; }
+    .c-amber { color: #fbbf24; font-weight: 700; }
+    .c-green { color: #34d399; font-weight: 700; }
+    .c-muted { color: #64748b; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+
+    .sec-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(24px, 3.4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Feature Grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .feat-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .feat-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 750;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 920px) {
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .price-card.featured {
+      background: linear-gradient(165deg, rgba(124, 58, 237, 0.18), var(--surface) 48%);
+      border-color: rgba(168, 85, 247, 0.65);
+      box-shadow: 0 18px 50px rgba(124, 58, 237, 0.22);
+    }
+
+    .pop-tag {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      color: #fff;
+    }
+
+    .tier-name {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .tier-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .price-num {
+      font-size: 40px;
+      font-weight: 850;
+      font-family: var(--mono);
+      letter-spacing: -0.03em;
+    }
+
+    .price-once {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .feat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 26px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .feat-list li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .chk { color: var(--emerald); font-weight: 900; }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .faq-item h4 {
+      font-size: 15.5px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .faq-item p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--subtle);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="logo" href="#">
+        <span class="logo-mark">AG</span>
+        <span>AgentGuard CLI</span>
+      </a>
+      <div class="nav-links">
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#pricing">Pricing</a>
+        <a class="hide-sm" href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="#pricing">Get Pro ($49)</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">⚡ Zero Dependencies · Python 3.10+ · 100% Local & Private</div>
+        <h1>Audit <span class="grad-text">MCP Configs & AI Agent Costs</span> Before They Burn Production</h1>
+        <p>
+          Catch exposed LLM API keys, unpinned <code>npx -y</code> MCP servers, unbounded <code>while True</code> agent loops, and bloated <code>AGENTS.md</code> prompt files in one sub-second CLI command.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_iSkInlCoVMqHvUPRvEDIcpiA2S0qmXN4VHlwq48fylc" target="_blank" rel="noopener">
+            Get AgentGuard Pro — $49 (One-Time)
+          </a>
+          <a class="btn" href="#pricing">Compare All 3 Tiers</a>
+        </div>
+
+        <div class="trust-row">
+          <span>✓ No pip install required</span>
+          <span>✓ Zero telemetry or cloud upload</span>
+          <span>✓ CI/CD exit codes & HTML/CSV reports</span>
+          <span>✓ Instant ZIP delivery via Polar.sh</span>
+        </div>
+
+        <div class="terminal">
+          <div class="term-bar">
+            <div class="term-dots">
+              <span class="dot dot-r"></span>
+              <span class="dot dot-y"></span>
+              <span class="dot dot-g"></span>
+            </div>
+            <div class="term-tabs">
+              <button class="term-tab active" onclick="showTab('audit', this)">audit</button>
+              <button class="term-tab" onclick="showTab('budget', this)">budget-check</button>
+              <button class="term-tab" onclick="showTab('team', this)">batch_audit (Team)</button>
+            </div>
+          </div>
+          <div class="term-body" id="termOutput"><span class="c-cyan">$ python agentguard.py audit . --rules pro_pack/custom_rules.json --fail-on high</span>
+========================================================================
+  AgentGuard CLI v1.0.0 — AI Cost &amp; MCP Security Audit Report
+========================================================================
+  Files Scanned: 38 (MCP configs: 2)   Health Score: <span class="c-rose">26/100 [Grade F]</span>
+  Prompt Cache : ~4,820 tokens (est. $43.38/mo @ 100 calls/day Sonnet)
+------------------------------------------------------------------------
+  01. [<span class="c-rose">CRITICAL</span>] MCP-004 — Hardcoded Secret in MCP Env 'fs.OPENAI_API_KEY'
+      Location : .cursor/mcp.json:1  |  Evidence: OPENAI_API_KEY=sk-pro...mnop
+  02. [<span class="c-rose">CRITICAL</span>] PRO-AI-201 — Unsafe Pickle / Torch Deserialization (AI RCE)
+      Location : loader/model.py:88  |  Fix: Use safetensors or weights_only=True
+  03. [<span class="c-amber">HIGH    </span>] COST-001 — Unbounded while True Loop Calling LLM Without Cap
+      Location : agent/worker.py:42  |  Fix: Add max_steps &amp; max_cost_usd guard
+  04. [<span class="c-cyan">MEDIUM  </span>] MCP-002 — Unpinned npx -y Package in MCP Server 'fs'
+      Location : .cursor/mcp.json:1  |  Fix: Pin version (pkg@1.2.3)
+========================================================================
+<span class="c-rose">Exit code 1 (blocked by --fail-on high)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Built Specifically for 2026 AI &amp; MCP Codebases</h2>
+          <p>Traditional linters miss MCP supply-chain hazards and LLM billing traps. AgentGuard catches both in milliseconds.</p>
+        </div>
+
+        <div class="feat-grid">
+          <div class="card">
+            <span class="feat-badge">MCP-001 ~ MCP-004</span>
+            <h3>MCP Security &amp; Supply-Chain Audit</h3>
+            <p>Inspects <code>mcp.json</code>, <code>.cursor/mcp.json</code>, and <code>claude_desktop_config.json</code> for unpinned <code>npx -y</code> auto-downloads, root/sudo mounts, malformed JSON, and plaintext credentials inside <code>env</code> blocks.</p>
+          </div>
+
+          <div class="card">
+            <span class="feat-badge">SEC-001 ~ PRO-SEC-106</span>
+            <h3>Redacted AI &amp; Cloud Secret Scanner</h3>
+            <p>Detects exposed OpenAI, Anthropic, Gemini, GitHub PAT, AWS, and Stripe live keys — plus HuggingFace, Groq, Perplexity, OpenRouter, Slack, and Polar.sh tokens in Pro — while redacting output so CI logs stay clean.</p>
+          </div>
+
+          <div class="card">
+            <span class="feat-badge">COST-001 ~ PROMPT-001</span>
+            <h3>Runaway Agent Loop &amp; Token Budget Guard</h3>
+            <p>Flags unbounded <code>while True</code> LLM retry loops, missing <code>max_tokens</code> and timeouts, measures always-on <code>AGENTS.md</code>/<code>CLAUDE.md</code> token bloat, and forecasts 70/30 hybrid model routing savings.</p>
+          </div>
+
+          <div class="card">
+            <span class="feat-badge">PRO &amp; TEAM WORKFLOWS</span>
+            <h3>CI Gates, Pre-Commit Hooks &amp; Executive Reports</h3>
+            <p>Drop in our GitHub Actions blocking workflow, install local Git pre-commit hooks, pack secret-free LLM context bundles (<code>pack</code>), or run <code>batch_audit.py</code> across all org repos for HTML + CSV executive scorecards.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Simple One-Time Pricing. Zero Subscriptions.</h2>
+          <p>Pay once via Polar.sh, download the complete Python source ZIP immediately, and run locally forever.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Starter -->
+          <div class="price-card">
+            <div>
+              <div class="tier-name">Starter</div>
+              <div class="tier-sub">For solo developers auditing personal &amp; commercial repos</div>
+              <div class="price-row">
+                <span class="price-num">$19</span>
+                <span class="price-once">one-time</span>
+              </div>
+              <ul class="feat-list">
+                <li><span class="chk">✓</span> Complete <code>agentguard.py</code> CLI source</li>
+                <li><span class="chk">✓</span> <code>audit</code>, <code>budget-check</code>, <code>pack</code> &amp; <code>init-guardrail</code></li>
+                <li><span class="chk">✓</span> Terminal, Markdown, JSON &amp; HTML report exports</li>
+                <li><span class="chk">✓</span> Commercial license for 1 developer seat</li>
+                <li><span class="chk">✓</span> Instant <code>AgentGuard-Starter-v1.0.zip</code> download</li>
+              </ul>
+            </div>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_CyRMkBQmRnlb0eEnM5hNCDxdZvnEqESNMTzlU4RD3Sx" target="_blank" rel="noopener">
+              Buy Starter — $19
+            </a>
+          </div>
+
+          <!-- Pro -->
+          <div class="price-card featured">
+            <span class="pop-tag">Most Popular</span>
+            <div>
+              <div class="tier-name">Pro</div>
+              <div class="tier-sub">For indie studios, consultants &amp; production CI pipelines</div>
+              <div class="price-row">
+                <span class="price-num">$49</span>
+                <span class="price-once">one-time</span>
+              </div>
+              <ul class="feat-list">
+                <li><span class="chk">✓</span> Everything in Starter + <strong>Unlimited Commercial &amp; Client Repos</strong></li>
+                <li><span class="chk">✓</span> <code>.github/workflows/agentguard-ci.yml</code> PR blocking gate</li>
+                <li><span class="chk">✓</span> <code>pre_commit_agentguard.py</code> local Git commit blocker</li>
+                <li><span class="chk">✓</span> <code>custom_rules.json</code> (HF, Groq, Polar, Slack, <code>pickle</code>/<code>eval</code> RCE)</li>
+                <li><span class="chk">✓</span> 3 production <code>AGENTS.md</code> security guardrail templates</li>
+                <li><span class="chk">✓</span> White-label HTML reports &amp; 12 months rule updates</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_iSkInlCoVMqHvUPRvEDIcpiA2S0qmXN4VHlwq48fylc" target="_blank" rel="noopener">
+              Buy Pro — $49
+            </a>
+          </div>
+
+          <!-- Team -->
+          <div class="price-card">
+            <div>
+              <div class="tier-name">Team</div>
+              <div class="tier-sub">For engineering orgs &amp; agencies managing multiple repos</div>
+              <div class="price-row">
+                <span class="price-num">$99</span>
+                <span class="price-once">one-time</span>
+              </div>
+              <ul class="feat-list">
+                <li><span class="chk">✓</span> Everything in Pro + <strong>Up to 10 Developer Seats</strong></li>
+                <li><span class="chk">✓</span> <code>team_pack/batch_audit.py</code> multi-repo batch auditor</li>
+                <li><span class="chk">✓</span> Executive HTML scorecard + CSV &amp; JSON export</li>
+                <li><span class="chk">✓</span> <code>org_security_policy.md</code> AI &amp; MCP governance baseline</li>
+                <li><span class="chk">✓</span> Unlimited CI/CD runners &amp; priority rule updates</li>
+              </ul>
+            </div>
+            <a class="btn btn-emerald" href="https://buy.polar.sh/polar_cl_EY69qnEHpYEE4lXqZFHih959I2KSFp6I9LbDT1AzXeu" target="_blank" rel="noopener">
+              Buy Team — $99
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4>Does AgentGuard upload my source code or API keys anywhere?</h4>
+            <p>Never. AgentGuard is 100% pure Python standard library code with zero network calls and zero telemetry. Every scan runs strictly on your local machine or private CI runner.</p>
+          </div>
+          <div class="faq-item">
+            <h4>What do I receive immediately after checkout?</h4>
+            <p>Polar.sh delivers your tier ZIP bundle (<code>AgentGuard-Starter/Pro/Team-v1.0.zip</code>) plus a tax-compliant invoice immediately upon payment. No external dependencies to install — just Python 3.10+.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Can I use Pro HTML reports for paid client audits?</h4>
+            <p>Yes! The Pro ($49) and Team ($99) licenses explicitly grant unlimited commercial and client-audit rights so agencies and freelancers can deliver branded HTML/Markdown audit reports to clients.</p>
+          </div>
+          <div class="faq-item">
+            <h4>How do support, invoices, and refunds work?</h4>
+            <p>Polar.sh acts as Merchant of Record handling VAT/sales tax invoices worldwide. Need custom rules, upgrade credit, or help with your download? Email <a href="mailto:haruka7533@gmail.com" style="color:var(--cyan);">haruka7533@gmail.com</a> and we respond within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>AgentGuard CLI</strong> · Built for AI &amp; MCP Engineering Teams · © 2026
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="mailto:haruka7533@gmail.com">Support: haruka7533@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DEMOS = {
+      audit: `<span class="c-cyan">$ python agentguard.py audit . --rules pro_pack/custom_rules.json --fail-on high</span>
+========================================================================
+  AgentGuard CLI v1.0.0 — AI Cost &amp; MCP Security Audit Report
+========================================================================
+  Files Scanned: 38 (MCP configs: 2)   Health Score: <span class="c-rose">26/100 [Grade F]</span>
+  Prompt Cache : ~4,820 tokens (est. $43.38/mo @ 100 calls/day Sonnet)
+------------------------------------------------------------------------
+  01. [<span class="c-rose">CRITICAL</span>] MCP-004 — Hardcoded Secret in MCP Env 'fs.OPENAI_API_KEY'
+      Location : .cursor/mcp.json:1  |  Evidence: OPENAI_API_KEY=sk-pro...mnop
+  02. [<span class="c-rose">CRITICAL</span>] PRO-AI-201 — Unsafe Pickle / Torch Deserialization (AI RCE)
+      Location : loader/model.py:88  |  Fix: Use safetensors or weights_only=True
+  03. [<span class="c-amber">HIGH    </span>] COST-001 — Unbounded while True Loop Calling LLM Without Cap
+      Location : agent/worker.py:42  |  Fix: Add max_steps &amp; max_cost_usd guard
+  04. [<span class="c-cyan">MEDIUM  </span>] MCP-002 — Unpinned npx -y Package in MCP Server 'fs'
+      Location : .cursor/mcp.json:1  |  Fix: Pin version (pkg@1.2.3)
+========================================================================
+<span class="c-rose">Exit code 1 (blocked by --fail-on high)</span>`,
+
+      budget: `<span class="c-cyan">$ python agentguard.py budget-check --model claude-sonnet-4 --input-tokens 8000 --output-tokens 1500 --calls-per-day 80 --monthly-cap 200</span>
+================================================================
+  AgentGuard Budget Forecaster — claude-sonnet-4
+================================================================
+  Cost / Call   : $0.04650 (8,000 in / 1,500 out)
+  Daily Spend   : $3.72 (80 calls/day)
+  Monthly Spend : <span class="c-green">$111.60  [Cap: $200.00] -&gt; WITHIN_BUDGET</span>
+  70/30 Routing : <span class="c-cyan">$37.01/mo (Save ~$74.59/mo routing routine turns to Flash)</span>
+================================================================`,
+
+      team: `<span class="c-cyan">$ python team_pack/batch_audit.py --root ./org-repos --html-out exec.html --csv-out exec.csv</span>
+========================================================================
+  AgentGuard Team Batch Auditor v1.0.0
+========================================================================
+  Repos: 4 | Org Avg Score: <span class="c-amber">78.5/100 [Grade B]</span> | Critical: <span class="c-rose">1</span> | High: <span class="c-amber">2</span>
+  - payments-mcp-server        <span class="c-rose">52/100 (D)</span> | C:1 H:1 M:1 L:0 | files=29
+  - support-agent-api          <span class="c-amber">76/100 (B)</span> | C:0 H:1 M:2 L:1 | files=44
+  - docs-rag-indexer           <span class="c-green">91/100 (A)</span> | C:0 H:0 M:1 L:2 | files=18
+  - cli-sdk-core               <span class="c-green">95/100 (A)</span> | C:0 H:0 M:1 L:0 | files=31
+<span class="c-green">[AgentGuard Team] Executive HTML written to exec.html</span>
+<span class="c-green">[AgentGuard Team] Executive CSV written to exec.csv</span>`
+    };
+
+    function showTab(key, btn) {
+      document.querySelectorAll('.term-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('termOutput').innerHTML = DEMOS[key];
+    }
+  </script>
+</body>
+</html>

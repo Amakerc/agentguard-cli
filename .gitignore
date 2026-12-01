@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.agentguard.json
+agentguard-report.html
+agentguard-report.md
+context-pack.md
+.DS_Store
+Thumbs.db
