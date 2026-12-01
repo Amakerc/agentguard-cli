@@ -3,10 +3,10 @@
 > Zero-dependency Python 3.10+ CLI that audits repositories for leaked AI/Cloud API keys, insecure MCP (Model Context Protocol) configurations, runaway LLM agent loops, and always-on prompt token bloat — 100% locally in under 1 second.
 
 ## Product Overview
-- Website: https://agentguard.nokodo.dpdns.org/
+- Website: https://hengfudev.xyz/
 - Open Core CLI: `agentguard.py` (Python 3.10+ standard library only, zero telemetry, zero external dependencies)
-- Legal & Policies: [Terms of Service](https://agentguard.nokodo.dpdns.org/terms.html) | [Privacy Policy](https://agentguard.nokodo.dpdns.org/privacy.html) | [14-Day Refund Policy](https://agentguard.nokodo.dpdns.org/refund.html)
-- Support & Commercial Licensing: haruka7533@gmail.com
+- Legal & Policies: [Terms of Service](https://hengfudev.xyz/terms.html) | [Privacy Policy](https://hengfudev.xyz/privacy.html) | [14-Day Refund Policy](https://hengfudev.xyz/refund.html)
+- Support & Commercial Licensing: support@hengfudev.xyz
 
 ## Core CLI Commands
 - `python agentguard.py audit <path> [--format terminal|markdown|json|html --out <file> --rules pro_pack/custom_rules.json --fail-on high]`: Audits repositories across secret leaks (`SEC-001..006`), MCP supply-chain security (`MCP-001..004`), runaway LLM loops (`COST-001..003`), prompt bloat (`PROMPT-001`), and Pro AI RCE / extended secret rules (`PRO-SEC-101..106`, `PRO-AI-201..202`).
