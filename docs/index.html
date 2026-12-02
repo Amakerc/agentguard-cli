@@ -63,6 +63,67 @@
             "url": "https://www.creem.io/product/prod_IfBFl2DN89u61iWZFZjmd"
           }
         ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "GEO & AI Search Readiness Auditor",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cloud (Apify Store / MCP)",
+        "url": "https://apify.com/outstanding_people_bgp/geo-ai-readiness-auditor",
+        "description": "Zero-browser 6-dimension GEO/AEO/SEO readiness auditor checking 12 AI crawlers in robots.txt, /llms.txt validation, Schema.org JSON-LD, and SPA empty-shell detection.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.04",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://apify.com/outstanding_people_bgp/geo-ai-readiness-auditor"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Website Tech Stack, Emails & Contacts Enricher",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cloud (Apify Store / MCP)",
+        "url": "https://apify.com/outstanding_people_bgp/domain-tech-contact-enricher",
+        "description": "Zero-proxy 6-in-1 B2B domain enricher detecting 113+ tech stacks, public business emails, Cloudflare DoH MX/SPF/DMARC/TXT SaaS signals, TLS expiry, and hiring ATS.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.025",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://apify.com/outstanding_people_bgp/domain-tech-contact-enricher"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ATS Jobs & Hiring Signals API",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cloud (Apify Store / MCP)",
+        "url": "https://apify.com/outstanding_people_bgp/ats-jobs-hiring-signals-api",
+        "description": "Official public JSON API extractor for Greenhouse, Lever, Ashby, SmartRecruiters, and Workable with disclosed salary bands, remote ratios, and AI/Security/Sales hiring velocity.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.015",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://apify.com/outstanding_people_bgp/ats-jobs-hiring-signals-api"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Shopify Store Products, Pricing & Apps Analyzer (No Proxy)",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cloud (Apify Store / MCP)",
+        "url": "https://apify.com/outstanding_people_bgp/shopify-store-products-apps-analyzer",
+        "codeRepository": "https://github.com/Amakerc/shopify-store-products-apps-analyzer",
+        "description": "Zero-proxy Shopify intelligence API extracting full /products.json and /collections.json catalogs, pricing/discount/stock KPIs, theme details, and 69+ installed Shopify apps across 7 DTC categories with $0 charged for non-Shopify domains.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.02",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://apify.com/outstanding_people_bgp/shopify-store-products-apps-analyzer"
+        }
       }
     ]
   }
@@ -401,6 +462,28 @@
       .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
     }
 
+    /* 2x2 Cloud APIs Grid */
+    .apis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 820px) {
+      .apis-grid { grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; }
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-actions .btn-grow {
+      flex: 1 1 180px;
+    }
+
     .price-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -727,10 +810,10 @@
       <div class="container">
         <div class="sec-head">
           <h2>Live Cloud APIs &amp; MCP Tools (Apify Store)</h2>
-          <p>Zero-proxy, zero-browser Python intelligence APIs — pay only per event via REST, n8n, Clay, or Apify MCP (<code>mcp.apify.com</code>).</p>
+          <p>4 zero-proxy, zero-browser Python intelligence APIs — pay only per event via REST, n8n, Clay, or Apify MCP (<code>mcp.apify.com</code>).</p>
         </div>
 
-        <div class="pricing-grid">
+        <div class="apis-grid">
           <div class="price-card">
             <div>
               <span class="feat-badge">ACTOR #1 · AI SEARCH / GEO</span>
@@ -790,6 +873,32 @@
             <a class="btn btn-emerald" href="https://apify.com/outstanding_people_bgp/ats-jobs-hiring-signals-api" target="_blank" rel="noopener">
               Launch on Apify Store ↗
             </a>
+          </div>
+
+          <div class="price-card">
+            <span class="pop-tag" style="background:linear-gradient(90deg,#0891b2,#10b981);">New · 69+ Shopify Apps</span>
+            <div>
+              <span class="feat-badge">ACTOR #4 · SHOPIFY / E-COMMERCE</span>
+              <div class="tier-name">Shopify Store Products &amp; Apps Analyzer</div>
+              <div class="tier-sub">Full catalog JSON, pricing KPIs &amp; 69+ installed apps without proxies</div>
+              <div class="price-row">
+                <span class="price-num" style="font-size:28px;">$0.02</span>
+                <span class="price-once">/ store + $0.001 / product</span>
+              </div>
+              <ul class="feat-list">
+                <li><span class="chk">✓</span> Full <code>/products.json</code> &amp; <code>/collections.json</code> pagination (zero proxy)</li>
+                <li><span class="chk">✓</span> 69+ Shopify Apps (Klaviyo, Yotpo, Recharge, Gorgias, Triple Whale)</li>
+                <li><span class="chk">✓</span> Theme detection, discount/stock KPIs &amp; $0 non-Shopify protection</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-grow" href="https://apify.com/outstanding_people_bgp/shopify-store-products-apps-analyzer" target="_blank" rel="noopener">
+                Launch on Apify Store ↗
+              </a>
+              <a class="btn" href="https://github.com/Amakerc/shopify-store-products-apps-analyzer" target="_blank" rel="noopener">
+                GitHub ↗
+              </a>
+            </div>
           </div>
         </div>
       </div>
