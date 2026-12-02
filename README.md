@@ -101,6 +101,18 @@ The core `agentguard.py` CLI in this public repository is open-source under the 
 
 ---
 
+## Live Cloud APIs & MCP Tools (Apify Store)
+
+Looking for hosted, zero-proxy cloud APIs & MCP tools for AI search visibility and B2B lead intelligence? Try our 3 Pay-Per-Event Actors on Apify Store (accessible via REST API, n8n/Clay, or `https://mcp.apify.com`):
+
+| Cloud Actor | What It Does | Pricing (PPE) |
+| :--- | :--- | :--- |
+| **[GEO & AI Search Readiness Auditor](https://apify.com/outstanding_people_bgp/geo-ai-readiness-auditor)** | 0–100 GEO/AEO/SEO score, 12 AI crawlers `robots.txt` check, SPA empty-shell detector, auto-generated `llms.txt` & JSON-LD patches | `$0.04` / site |
+| **[Website Tech Stack, Emails & Contacts Enricher](https://apify.com/outstanding_people_bgp/domain-tech-contact-enricher)** | 6-in-1 BuiltWith alternative: 113+ tech stacks, public business emails, socials, Cloudflare DoH MX/SPF/DMARC/TXT SaaS, SSL & ATS detection | `$0.025–$0.040` / domain |
+| **[ATS Jobs & Hiring Signals API](https://apify.com/outstanding_people_bgp/ats-jobs-hiring-signals-api)** | Official public JSON APIs for Greenhouse, Lever, Ashby, SmartRecruiters & Workable with salary bands & AI/Security/Sales hiring velocity | `$0.015` / board + `$0.0015` / job |
+
+---
+
 ## Privacy, Legal & Support
 
 - **Product Website**: [https://hengfudev.xyz/](https://hengfudev.xyz/)
